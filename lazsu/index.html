@@ -11,13 +11,98 @@
         min-height: 100vh;
         min-height: 100dvh;
         margin: 0;
-        background-color: #f7f1e4;
+        background: #472517;
+      }
+
+      .lodge {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .lodge-scene {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 150vh);
+        width: max(100%, 150dvh);
+        aspect-ratio: 3 / 2;
+        transform: translate(-50%, -50%);
+        background: url("winter-lodge.png") center / cover no-repeat;
+      }
+
+      .window-snow {
+        position: absolute;
+        inset: 19.35% 5.3% 40.85% 71.3%;
+        overflow: hidden;
+      }
+
+      .window-snow::before,
+      .window-snow::after {
+        position: absolute;
+        inset: -120px -120px 0 0;
+        background-image:
+          radial-gradient(circle at 16% 12%, #fff 0 1px, transparent 2px),
+          radial-gradient(circle at 73% 35%, #fff 0 1.5px, transparent 2.5px),
+          radial-gradient(circle at 42% 72%, #fff 0 1px, transparent 2px),
+          radial-gradient(circle at 85% 88%, #fff 0 1px, transparent 2px);
+        background-size: 120px 120px;
+        opacity: 0.8;
+        animation: snowfall 6s linear infinite;
+        content: "";
+      }
+
+      .window-snow::after {
+        inset: -72px -72px 0 0;
+        background-size: 72px 72px;
+        opacity: 0.4;
+        animation: distant-snowfall 9s -4s linear infinite;
+      }
+
+      @keyframes snowfall {
+        to { transform: translate(-120px, 120px); }
+      }
+
+      @keyframes distant-snowfall {
+        to { transform: translate(-72px, 72px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .window-snow::before,
+        .window-snow::after {
+          animation: none;
+        }
       }
 
       .greeting {
+        position: relative;
         width: min(100%, max(17rem, 75vh - 4.5rem));
         width: min(100%, max(17rem, 75dvh - 4.5rem));
         container-type: inline-size;
+        margin-block: 0.75rem;
+        background: #f7f1e4;
+        box-shadow: 0 0.5rem 2rem #24100699;
+      }
+
+      @media (orientation: portrait) {
+        body {
+          display: block;
+        }
+
+        .lodge {
+          position: relative;
+          aspect-ratio: 3 / 2;
+        }
+
+        .lodge-scene {
+          width: 100%;
+        }
+
+        .greeting {
+          width: min(calc(100% - 1.5rem), 32rem);
+          margin-inline: auto;
+        }
       }
 
       .illustration {
@@ -159,6 +244,11 @@
     </style>
   </head>
   <body>
+    <div class="lodge" aria-hidden="true">
+      <div class="lodge-scene">
+        <div class="window-snow"></div>
+      </div>
+    </div>
     <main class="greeting" aria-label="Boldog karácsonyt!">
       <div class="illustration">
         <a class="radio-gift" href="https://myonlineradio.hu/christmas-fm" aria-haspopup="dialog">
