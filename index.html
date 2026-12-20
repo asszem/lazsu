@@ -1,31 +1,840 @@
-<!doctype html><html lang="hu"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KRÉTA - Intézmény kereső (demo)</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#2c444e;color:white;font:15px Arial,sans-serif}.wrap{max-width:600px;width:calc(100% - 32px);margin:auto;padding-top:clamp(70px,18vh,170px)}.brand{text-align:center;margin-bottom:34px}.tree{font-size:48px;margin-bottom:12px}.logo{font-weight:900;font-size:40px;letter-spacing:-2px}.panel{background:#181b1c;border-radius:4px}.heading{background:#288aa6;text-align:center;padding:12px;font-size:23px;border-radius:4px 4px 0 0}.body{padding:19px 12px 16px}p{line-height:24px;margin:0 0 14px}.autocomplete{position:relative}input{width:100%;height:38px;border:1px solid #30383d;border-radius:5px;background:#242728;color:white;padding:8px 12px;font:inherit;outline:0}input:focus{border-color:#123d6c;box-shadow:0 0 0 3px #123d6c}input::placeholder{color:#666}.results{position:absolute;top:100%;left:0;right:0;background:#181b1c;max-height:370px;overflow:auto;z-index:5;border:1px solid #30383d;box-shadow:0 5px 12px #0005}.results[hidden]{display:none}.option{display:block;width:100%;text-align:left;background:none;border:0;color:#eee;padding:8px 15px;font:15px/23px Arial;cursor:pointer}.option:hover,.option.active{background:#2c444e}.actions{display:flex;justify-content:flex-end;margin-top:16px}#continue{background:#288aa6;color:white;border:0;border-radius:4px;padding:10px 12px;cursor:pointer}#continue:disabled{background:#2d3840;color:#aaa;cursor:not-allowed}footer{text-align:center;color:#add8f6;font-size:12px;line-height:18px;margin:27px 0 40px}footer a{color:white}@media(max-width:480px){.wrap{padding-top:65px}.heading{font-size:21px}}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1050}.modal-backdrop[hidden],.modal[hidden]{display:none}.modal{position:fixed;inset:0;z-index:1055;overflow-x:hidden;overflow-y:auto;outline:0;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#212529}.modal-dialog{background:#fff;border-radius:4px;width:min(498px,100%);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 4px 18px #0003}.modal-header{padding:16px;border-bottom:1px solid #dee2e6;font-size:22px;line-height:1.4}.modal-body{padding:16px;font-size:15px;line-height:1.6}.modal-body p{line-height:1.6;margin:0 0 16px}.modal-body p:last-child{margin-bottom:0}.modal-body a{color:#0d6efd}.modal-footer{padding:16px;border-top:1px solid #dee2e6;display:flex;justify-content:flex-end}.modal-footer button{border:0;border-radius:4px;background:#2da6c8;color:#fff;padding:9px 12px;font-size:14px;cursor:pointer}.modal-footer button:focus-visible{outline:3px solid #123d6c;outline-offset:2px}
-</style></head><body><main class="wrap"><div class="brand"><div class="tree" aria-label="Karácsonyfa">🎄</div><div class="logo">KRÉTA</div></div><section class="panel"><div class="heading">Intézmény kereső</div><div class="body"><p>Ha már rendelkezik az iskolától kapott felhasználónévvel és jelszóval a KRÉTA rendszerhez, de nem tudja, hogy az iskola KRÉTA rendszerét milyen webcímen érheti el, akkor keresse meg, majd válassza ki az intézményét, ezután kattintson a "TOVÁBB A KRÉTA OLDALÁRA" gombra és ott be tud jelentkezni a KRÉTA programba.</p><div class="autocomplete"><input id="school" role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false" autocomplete="off" placeholder="Kezdje el begépelni az intézmény nevének valamely részletét..."><div id="results" class="results" role="listbox" hidden></div></div><div class="actions"><button id="continue" disabled>TOVÁBB A KRÉTA OLDALÁRA</button></div></div></section><footer><a href="https://intezmenykereso.e-kreta.hu/" target="_blank" rel="noopener">Adatkezelési tájékoztató</a><br>Bemutatóoldal · Helyi intézménylista<br>Támogatott böngészők:<br>Google Chrome, Mozilla Firefox, Opera, Microsoft Edge</footer></main><div class="modal-backdrop" id="cookieBackdrop" hidden></div><div class="modal" id="cookieModal" role="dialog" aria-modal="true" aria-labelledby="cookieTitle" hidden><div class="modal-dialog"><div class="modal-header" id="cookieTitle">A sütik alkalmazására vonatkozó tájékoztatás</div><div class="modal-body"><p>A jelen weboldal kizárólag olyan, technikailag elengedhetetlen sütiket (cookie-kat) alkalmaz, amelyek a honlap alapvető működésének biztosításához szükségesek. Ezen sütik célja a felhasználói bejelentkezés, a weboldalon történő navigáció, valamint a szolgáltatások zavartalan és biztonságos igénybevételének lehetővé tétele.</p><p>A weboldal nem alkalmaz olyan sütiket, amelyek a tartalom vagy a hirdetések személyre szabását, közösségi médiafunkciók elérhetőségét, illetve a weboldal látogatottságának vagy használatának statisztikai célú elemzését szolgálnák. A weboldal nem továbbít semmilyen személyes adatot hirdetési, közösségi média- vagy analitikai partnerek részére.</p><p>A sütik használatával kapcsolatos további információk a sütikre vonatkozó <a href="https://intezmenykereso.e-kreta.hu/" target="_blank" rel="noopener noreferrer">tájékoztatóban</a> találhatók.</p></div><div class="modal-footer"><button type="button" id="cookieAccept">AZ ÖSSZES KÖTELEZŐ COOKIE ELFOGADÁSA</button></div></div></div><script>
-const input=document.querySelector('#school');
-const box=document.querySelector('#results');
-const go=document.querySelector('#continue');
-let institutions=[],matches=[],active=-1,selected=null;
-const modal=document.querySelector('#cookieModal'),backdrop=document.querySelector('#cookieBackdrop'),accept=document.querySelector('#cookieAccept');
-function showCookieModal(){modal.hidden=false;backdrop.hidden=false;document.body.style.overflow='hidden';accept.focus()}
-function hideCookieModal(){modal.hidden=true;backdrop.hidden=true;document.body.style.overflow='';input.focus()}
-accept.addEventListener('click',hideCookieModal);
-modal.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hideCookieModal()}if(e.key==='Tab'){e.preventDefault();accept.focus()}});
-const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('hu').replace(/\s+/g,' ').trim();
-function close(){box.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1}
-function choose(i){const item=matches[i];if(!item)return;selected=item;input.value=item.name;go.disabled=false;close();showCookieModal()}
-function highlight(){[...box.children].forEach((el,i)=>{el.classList.toggle('active',i===active);el.setAttribute('aria-selected',String(i===active))});if(active>=0){const el=box.children[active];input.setAttribute('aria-activedescendant',el.id);el.scrollIntoView({block:'nearest'})}else input.removeAttribute('aria-activedescendant')}
-function render(){const query=normalize(input.value);if([...query].length<3||!institutions.length){matches=[];close();return}
-  const words=query.split(' ').filter(Boolean);
-  matches=institutions.filter(item=>{const haystack=normalize(item.name);return words.every(word=>haystack.includes(word))});
-  box.replaceChildren();active=-1;
-  if(!matches.length){const empty=document.createElement('div');empty.style.padding='12px 15px';empty.textContent='Nincs találat';box.append(empty);box.hidden=false;input.setAttribute('aria-expanded','true');return}
-  matches.forEach((item,i)=>{const el=document.createElement('button');el.type='button';el.className='option';el.id='option-'+i;el.setAttribute('role','option');el.setAttribute('aria-selected','false');el.textContent=item.name;el.addEventListener('mousedown',e=>e.preventDefault());el.addEventListener('click',()=>choose(i));box.append(el)});
-  box.hidden=false;input.setAttribute('aria-expanded','true');
-}
-input.addEventListener('input',()=>{selected=null;go.disabled=true;render()});
-input.addEventListener('focus',()=>{if(!selected)render()});
-input.addEventListener('keydown',e=>{if(e.key==='Escape'){close();return}if(box.hidden||!matches.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;highlight()}else if(e.key==='Enter'){e.preventDefault();choose(active>=0?active:0)}});
-document.addEventListener('click',e=>{if(!e.target.closest('.autocomplete'))close()});
-go.addEventListener('click',()=>{if(selected)alert('Bemutatóoldal. Kiválasztott intézmény:\n'+selected.name+'\nAzonosító: '+selected.id)});
-fetch('./institutions.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{institutions=[...new Map(data.map(x=>[x.id,x])).values()];render()}).catch(()=>{input.placeholder='Az intézménylista nem tölthető be. Indíts helyi webszervert.'});
-</script></body></html>
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KRÉTA - Intézménykereső demó</title>
+
+    <style>
+      :root {
+        --bs-font-sans-serif:
+          system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+          "Noto Sans", "Liberation Sans", sans-serif;
+        --bs-body-font-family: var(--bs-font-sans-serif);
+        --bs-body-font-size: 1rem;
+        --bs-body-font-weight: 400;
+        --bs-body-line-height: 1.5;
+        --bs-body-color: #212529;
+        --page-bg: #385765;
+        --primary: #2da6c8;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      body.default {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: var(--page-bg);
+        font-family: var(--bs-body-font-family);
+        font-size: var(--bs-body-font-size);
+        font-weight: var(--bs-body-font-weight);
+        line-height: var(--bs-body-line-height);
+        color: var(--bs-body-color);
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .container {
+        width: min(600px, calc(100% - 32px));
+        margin: auto;
+        padding: 48px 0;
+      }
+
+      .branding {
+        text-align: center;
+        margin-bottom: 34px;
+      }
+
+      .christmas-tree {
+        font-size: 44px;
+        margin-bottom: 15px;
+      }
+
+      .logo {
+        display: inline-block;
+        position: relative;
+        color: white;
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -2px;
+        line-height: 1;
+      }
+
+      .logo::before,
+      .logo::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 7px solid transparent;
+        border-right: 7px solid transparent;
+      }
+
+      .logo::before {
+        top: -12px;
+        border-top: 12px solid white;
+      }
+
+      .logo::after {
+        bottom: -12px;
+        border-bottom: 12px solid white;
+      }
+
+      .search-panel {
+        background: #181b1c;
+        border-radius: 4px;
+      }
+
+      .search-heading {
+        background: #288aa6;
+        color: white;
+        text-align: center;
+        font-size: 23px;
+        padding: 11px 15px;
+        border-radius: 4px 4px 0 0;
+      }
+
+      .search-body {
+        padding: 19px 12px 16px;
+        color: white;
+      }
+
+      .description {
+        margin: 0 0 14px;
+        line-height: 24px;
+      }
+
+      .autocomplete {
+        position: relative;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 38px;
+        padding: 8px 12px;
+        background: #242728;
+        border: 1px solid #30383d;
+        border-radius: 5px;
+        color: white;
+        outline: none;
+      }
+
+      .search-input:focus {
+        border-color: #123d6c;
+        box-shadow: 0 0 0 3px #123d6c;
+      }
+
+      .search-input::placeholder {
+        color: #777;
+      }
+
+      .results {
+        position: absolute;
+        z-index: 10;
+        top: 100%;
+        left: 0;
+        right: 0;
+        max-height: 370px;
+        overflow-y: auto;
+        background: #181b1c;
+        border: 1px solid #30383d;
+        box-shadow: 0 5px 12px #0005;
+      }
+
+      .option {
+        display: block;
+        width: 100%;
+        padding: 8px 15px;
+        background: transparent;
+        border: 0;
+        color: #eee;
+        text-align: left;
+        line-height: 23px;
+      }
+
+      .option:hover,
+      .option.active {
+        background: #385765;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 16px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 6px 12px;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:disabled {
+        background: #2d3840;
+        border-color: #2d3840;
+        color: #aaa;
+        cursor: not-allowed;
+      }
+
+      .login-panel {
+        overflow: hidden;
+        background: white;
+        border-radius: 4px;
+      }
+
+      .login-heading {
+        background: var(--primary);
+        color: white;
+        text-align: center;
+        padding: 10px 15px;
+      }
+
+      .login-heading h1 {
+        margin: 0 0 7px;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .login-heading p {
+        margin: 0;
+        line-height: 24px;
+      }
+
+      .login-body {
+        min-height: 212px;
+        padding: 16px 12px 30px;
+      }
+
+      .demo-notice {
+        padding: 9px 12px;
+        margin-bottom: 15px;
+        background: #fff3cd;
+        color: #664d03;
+        border-radius: 4px;
+        font-size: 13px;
+      }
+
+      .login-field {
+        display: block;
+        width: 100%;
+        height: 36px;
+        padding: 6px 12px;
+        margin-bottom: 16px;
+        background: #e4e7ea;
+        border: 0;
+        border-radius: 4px;
+        color: #6c757d;
+      }
+
+      .login-links {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .login-links a {
+        color: #0d6efd;
+        text-decoration: underline;
+      }
+
+      .login-right {
+        text-align: right;
+      }
+
+      .login-right a {
+        display: block;
+        margin-top: 5px;
+      }
+
+      /* Requested validation style */
+
+      .validation {
+        color: red;
+        margin-bottom: 0;
+      }
+
+      .text-center {
+        text-align: center !important;
+      }
+
+      .login-validation {
+        margin: 18px 0 0;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .loading {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        margin-right: 7px;
+        border: 2px solid #ffffff80;
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        vertical-align: -2px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .maintenance {
+        margin-top: 24px;
+        padding: 17px 15px;
+        background: #cfe2ff;
+        border-radius: 3px;
+        color: #084298;
+        text-align: center;
+      }
+
+      .maintenance h2 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 400;
+      }
+
+      .maintenance p {
+        margin: 0;
+        line-height: 24px;
+      }
+
+      .back-button {
+        display: block;
+        margin: 18px auto 0;
+        padding: 8px 12px;
+        background: transparent;
+        border: 1px solid #9ec5d4;
+        border-radius: 4px;
+        color: white;
+      }
+
+      .footer {
+        margin-top: 27px;
+        text-align: center;
+        color: #add8f6;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .footer a {
+        color: white;
+        font-size: 13px;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1055;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-y: auto;
+        padding: 16px;
+      }
+
+      .modal-dialog {
+        width: min(498px, 100%);
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        background: white;
+        border-radius: 4px;
+        box-shadow: 0 4px 18px #0003;
+      }
+
+      .modal-header {
+        padding: 16px;
+        border-bottom: 1px solid #dee2e6;
+        font-size: 22px;
+      }
+
+      .modal-body {
+        padding: 16px;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .modal-body p {
+        margin: 0 0 16px;
+      }
+
+      .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        padding: 16px;
+        border-top: 1px solid #dee2e6;
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 30px 0;
+        }
+        .login-heading h1 {
+          font-size: 18px;
+        }
+        .login-links {
+          flex-direction: column;
+        }
+        .login-right {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="default">
+    <main class="container">
+      <div class="branding">
+        <div class="christmas-tree" role="img" aria-label="Karácsonyfa">🎄</div>
+        <div class="logo">KRÉTA</div>
+      </div>
+
+      <section id="searchPage" class="search-panel">
+        <div class="search-heading">Intézmény kereső</div>
+
+        <div class="search-body">
+          <p class="description">
+            Ha már rendelkezik az iskolától kapott felhasználónévvel és
+            jelszóval a KRÉTA rendszerhez, de nem tudja, hogy az iskola KRÉTA
+            rendszerét milyen webcímen érheti el, akkor keresse meg, majd
+            válassza ki az intézményét, ezután kattintson a "TOVÁBB A KRÉTA
+            OLDALÁRA" gombra és ott be tud jelentkezni a KRÉTA programba.
+          </p>
+
+          <div class="autocomplete">
+            <input
+              id="school"
+              class="search-input"
+              autocomplete="off"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-controls="results"
+              aria-expanded="false"
+              placeholder="Kezdje el begépelni az intézmény nevének valamely részletét..."
+            />
+            <div id="results" class="results" role="listbox" hidden></div>
+          </div>
+
+          <div class="actions">
+            <button id="continue" class="btn btn-primary" disabled>
+              TOVÁBB A KRÉTA OLDALÁRA
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="loginPage" hidden>
+        <div class="login-panel">
+          <div class="login-heading">
+            <h1 id="institutionName"></h1>
+            <p>KRÉTA azonosító: <span id="institutionId"></span></p>
+            <p>OM kód: <span id="institutionOm"></span></p>
+          </div>
+
+          <div class="login-body">
+            <div class="demo-notice">
+              Bemutatóoldal. Ez a felület nem kapcsolódik a KRÉTA rendszerhez.
+              Kérjük, ne adjon meg valódi bejelentkezési adatokat.
+            </div>
+
+            <input
+              id="demoUsername"
+              class="login-field"
+              type="text"
+              placeholder="Tesztfelhasználónév"
+              aria-label="Tesztfelhasználónév"
+              autocomplete="off"
+              spellcheck="false"
+            />
+
+            <input
+              id="demoPassword"
+              class="login-field"
+              type="text"
+              placeholder="Tesztjelszó (nem valódi)"
+              aria-label="Tesztjelszó"
+              autocomplete="off"
+              spellcheck="false"
+            />
+
+            <div class="login-links">
+              <a href="#" class="demo-link">Elfelejtettem a jelszavam</a>
+
+              <div class="login-right">
+                <button id="loginButton" class="btn btn-primary" type="button">
+                  BEJELENTKEZÉS
+                </button>
+                <a href="#" class="demo-link">Nem tud bejelentkezni?</a>
+              </div>
+            </div>
+
+            <p
+              id="loginError"
+              class="validation text-center login-validation"
+              role="alert"
+              hidden
+            >
+              A megadott felhasználónév/jelszó párral nem található felhasználó
+              a rendszerben.
+            </p>
+          </div>
+        </div>
+
+        <div class="maintenance">
+          <h2>Rendszerértesítés</h2>
+          <p>
+            A KRÉTA rendszer frissítésének tervezett kezdési időpontja:
+            <strong>2026.12.22. 21:00</strong><br />
+            A telepítés alatt a rendszer időszakosan nem lesz elérhető.<br />
+            Köszönjük türelmüket!
+          </p>
+        </div>
+
+        <button id="backButton" class="back-button">
+          ← Vissza az intézménykeresőhöz
+        </button>
+      </section>
+
+      <footer class="footer">
+        <a
+          href="https://intezmenykereso.e-kreta.hu/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Adatkezelési tájékoztató </a
+        ><br />
+        Bemutatóoldal<br />
+        Támogatott böngészők:<br />
+        Google Chrome, Mozilla Firefox, Opera, Microsoft Edge
+      </footer>
+    </main>
+
+    <div id="cookieBackdrop" class="modal-backdrop" hidden></div>
+
+    <div
+      id="cookieModal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cookieTitle"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header" id="cookieTitle">
+          A sütik alkalmazására vonatkozó tájékoztatás
+        </div>
+
+        <div class="modal-body">
+          <p>
+            A jelen weboldal kizárólag olyan, technikailag elengedhetetlen
+            sütiket (cookie-kat) alkalmaz, amelyek a honlap alapvető működésének
+            biztosításához szükségesek.
+          </p>
+          <p>
+            A weboldal nem alkalmaz olyan sütiket, amelyek a tartalom vagy a
+            hirdetések személyre szabását, közösségi médiafunkciók
+            elérhetőségét, illetve a weboldal látogatottságának vagy
+            használatának statisztikai célú elemzését szolgálnák.
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button id="cookieAccept" class="btn btn-primary">
+            AZ ÖSSZES KÖTELEZŐ COOKIE ELFOGADÁSA
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const input = document.getElementById("school");
+      const results = document.getElementById("results");
+      const continueBtn = document.getElementById("continue");
+      const searchPage = document.getElementById("searchPage");
+      const loginPage = document.getElementById("loginPage");
+      const backButton = document.getElementById("backButton");
+
+      const modal = document.getElementById("cookieModal");
+      const backdrop = document.getElementById("cookieBackdrop");
+      const accept = document.getElementById("cookieAccept");
+
+      const loginButton = document.getElementById("loginButton");
+      const loginError = document.getElementById("loginError");
+
+      let institutions = [];
+      let matches = [];
+      let selected = null;
+      let activeIndex = -1;
+      let loginTimer = null;
+
+      function normalize(text) {
+        return String(text)
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLocaleLowerCase("hu")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function closeResults() {
+        results.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+        input.removeAttribute("aria-activedescendant");
+        activeIndex = -1;
+      }
+
+      function renderResults() {
+        const query = normalize(input.value);
+
+        if (query.length < 3 || !institutions.length) {
+          matches = [];
+          closeResults();
+          return;
+        }
+
+        const words = query.split(" ").filter(Boolean);
+
+        matches = institutions.filter((item) => {
+          const text = normalize(item.name);
+          return words.every((word) => text.includes(word));
+        });
+
+        results.replaceChildren();
+        activeIndex = -1;
+
+        if (!matches.length) {
+          const empty = document.createElement("div");
+          empty.className = "option";
+          empty.textContent = "Nincs találat";
+          results.append(empty);
+        } else {
+          matches.forEach((item, index) => {
+            const option = document.createElement("button");
+            option.type = "button";
+            option.className = "option";
+            option.id = "option-" + index;
+            option.setAttribute("role", "option");
+            option.textContent = item.name;
+
+            option.addEventListener("mousedown", (e) => e.preventDefault());
+            option.addEventListener("click", () => selectInstitution(index));
+
+            results.append(option);
+          });
+        }
+
+        results.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+      }
+
+      function selectInstitution(index) {
+        selected = matches[index];
+        if (!selected) return;
+
+        input.value = selected.name;
+        continueBtn.disabled = false;
+        closeResults();
+        showCookieModal();
+      }
+
+      function showCookieModal() {
+        modal.hidden = false;
+        backdrop.hidden = false;
+        document.body.style.overflow = "hidden";
+        accept.focus();
+      }
+
+      function hideCookieModal() {
+        modal.hidden = true;
+        backdrop.hidden = true;
+        document.body.style.overflow = "";
+        input.focus();
+      }
+
+      accept.addEventListener("click", hideCookieModal);
+
+      modal.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") hideCookieModal();
+      });
+
+      function parseInstitution(item) {
+        const name = item.name || "";
+        const suffix = name.match(/\(([^()]*)\)\s*$/);
+
+        let displayName = name;
+        let om = "Nincs megadva";
+
+        if (suffix) {
+          displayName = name.slice(0, suffix.index).trim();
+          const parts = suffix[1].split(" - ");
+          if (parts.length >= 2) om = parts.slice(1).join(" - ");
+        }
+
+        return {
+          name: displayName,
+          id: item.id || "",
+          om,
+        };
+      }
+
+      function showLoginPage() {
+        if (!selected) return;
+
+        const institution = parseInstitution(selected);
+
+        document.getElementById("institutionName").textContent =
+          institution.name;
+        document.getElementById("institutionId").textContent = institution.id;
+        document.getElementById("institutionOm").textContent = institution.om;
+
+        loginError.hidden = true;
+        searchPage.hidden = true;
+        loginPage.hidden = false;
+
+        window.scrollTo(0, 0);
+      }
+
+      continueBtn.addEventListener("click", showLoginPage);
+
+      function resetLogin() {
+        clearTimeout(loginTimer);
+        loginButton.disabled = false;
+        loginButton.textContent = "BEJELENTKEZÉS";
+        loginError.hidden = true;
+      }
+
+      loginButton.addEventListener("click", () => {
+        if (loginButton.disabled) return;
+
+        loginError.hidden = true;
+        loginButton.disabled = true;
+
+        loginButton.replaceChildren();
+
+        const spinner = document.createElement("span");
+        spinner.className = "loading";
+        spinner.setAttribute("aria-hidden", "true");
+
+        loginButton.append(spinner, "Bejelentkezés...");
+
+        loginTimer = setTimeout(() => {
+          loginButton.disabled = false;
+          loginButton.textContent = "BEJELENTKEZÉS";
+          loginError.hidden = false;
+        }, 900);
+      });
+
+      backButton.addEventListener("click", () => {
+        resetLogin();
+        loginPage.hidden = true;
+        searchPage.hidden = false;
+        input.focus();
+      });
+
+      input.addEventListener("input", () => {
+        selected = null;
+        continueBtn.disabled = true;
+        renderResults();
+      });
+
+      input.addEventListener("focus", () => {
+        if (!selected) renderResults();
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeResults();
+          return;
+        }
+
+        if (results.hidden || !matches.length) return;
+
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          activeIndex = (activeIndex + 1) % matches.length;
+        } else if (event.key === "ArrowUp") {
+          event.preventDefault();
+          activeIndex = (activeIndex - 1 + matches.length) % matches.length;
+        } else if (event.key === "Enter") {
+          event.preventDefault();
+          selectInstitution(activeIndex >= 0 ? activeIndex : 0);
+          return;
+        } else {
+          return;
+        }
+
+        [...results.children].forEach((option, index) => {
+          option.classList.toggle("active", index === activeIndex);
+        });
+
+        const active = results.children[activeIndex];
+        if (active) {
+          input.setAttribute("aria-activedescendant", active.id);
+          active.scrollIntoView({ block: "nearest" });
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest(".autocomplete")) closeResults();
+      });
+
+      document.querySelectorAll(".demo-link").forEach((link) => {
+        link.addEventListener("click", (event) => event.preventDefault());
+      });
+
+      fetch("./institutions.json")
+        .then((response) => {
+          if (!response.ok) throw new Error("Institution list unavailable");
+          return response.json();
+        })
+        .then((data) => {
+          institutions = [
+            ...new Map(data.map((item) => [item.id, item])).values(),
+          ];
+        })
+        .catch(() => {
+          input.placeholder = "Az intézménylista nem tölthető be.";
+        });
+    </script>
+  </body>
+</html>
