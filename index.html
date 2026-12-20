@@ -472,16 +472,12 @@
           </div>
 
           <div class="login-body">
-            <div class="demo-notice">
-              Bemutatóoldal. Ez a felület nem kapcsolódik a KRÉTA rendszerhez.
-              Kérjük, ne adjon meg valódi bejelentkezési adatokat.
-            </div>
 
             <input
               id="demoUsername"
               class="login-field"
               type="text"
-              placeholder="Tesztfelhasználónév"
+              placeholder="Felhasználónév"
               aria-label="Tesztfelhasználónév"
               autocomplete="off"
               spellcheck="false"
@@ -491,7 +487,7 @@
               id="demoPassword"
               class="login-field"
               type="password"
-              placeholder="Tesztjelszó (nem valódi)"
+              placeholder="találd ki :-)"
               aria-label="Tesztjelszó"
               autocomplete="off"
               spellcheck="false"
@@ -543,7 +539,8 @@
         >
           Adatkezelési tájékoztató </a
         ><br />
-        Bemutatóoldal<br />
+        Verzió: 1.44.13 - (2026.11.20.)<br />
+        3264a377bf6edcaf9598fn35b4dc3e9d506dfe8<br />
         Támogatott böngészők:<br />
         Google Chrome, Mozilla Firefox, Opera, Microsoft Edge
       </footer>
@@ -831,7 +828,10 @@
       });
 
       document.querySelectorAll(".demo-link").forEach((link) => {
-        link.addEventListener("click", (event) => event.preventDefault());
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          window.alert("A felhasználóneved: lazsu, a jelszavad kedvenc étele pedig a palacsinta :)");
+        });
       });
 
       fetch("./institutions.json")
