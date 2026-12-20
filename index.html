@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRÉTA - Intézmény kereső</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #2c444e;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+  }
+  .container {
+    width: min(600px, calc(100% - 32px));
+    margin: 0 auto;
+    padding-top: clamp(90px, 19vh, 175px);
+  }
+  .branding {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .christmas-tree {
+    font-size: 46px;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .logo {
+    display: inline-block;
+    font-weight: 900;
+    font-size: 40px;
+    letter-spacing: -2px;
+    line-height: 1;
+    position: relative;
+  }
+  .logo::before, .logo::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+  }
+  .logo::before {
+    border-top: 12px solid white;
+    top: -12px;
+  }
+  .logo::after {
+    border-bottom: 12px solid white;
+    bottom: -12px;
+  }
+  .panel {
+    overflow: hidden;
+    border-radius: 4px;
+    background: #181b1c;
+  }
+  .panel-heading {
+    background: #288aa6;
+    text-align: center;
+    padding: 11px;
+    font-size: 23px;
+    font-weight: 400;
+  }
+  .panel-body { padding: 19px 12px 16px; }
+  .description {
+    margin: 0 0 14px;
+    line-height: 24px;
+  }
+  .search-input {
+    display: block;
+    width: 100%;
+    height: 36px;
+    border: 0;
+    border-radius: 4px;
+    padding: 8px 12px;
+    color: #eee;
+    background: #242728;
+    font-size: 15px;
+    outline: none;
+  }
+  .search-input::placeholder { color: #666; }
+  .search-input:focus { box-shadow: 0 0 0 2px #288aa6; }
+  .results {
+    display: none;
+    background: #242728;
+    margin-top: 4px;
+    border-radius: 4px;
+    padding: 12px;
+    color: #aaa;
+    font-size: 13px;
+  }
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+  .continue {
+    border: 0;
+    border-radius: 4px;
+    background: #2d3840;
+    color: #aaa;
+    font-size: 14px;
+    padding: 10px 12px;
+    cursor: not-allowed;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 27px;
+    font-size: 12px;
+    line-height: 18px;
+    color: #add8f6;
+  }
+  .footer a {
+    color: white;
+    font-size: 13px;
+    text-decoration: underline;
+  }
+  @media(max-width: 480px) {
+    .container { padding-top: 75px; }
+    .panel-heading { font-size: 21px; }
+    .description { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+  <main class="container">
+    <div class="branding">
+      <div class="christmas-tree" role="img" aria-label="Karácsonyfa">🎄</div>
+      <div class="logo">KRÉTA</div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-heading">Intézmény kereső</div>
+      <div class="panel-body">
+        <p class="description">
+          Ha már rendelkezik az iskolától kapott felhasználónévvel és jelszóval
+          a KRÉTA rendszerhez, de nem tudja, hogy az iskola KRÉTA rendszerét
+          milyen webcímen érheti el, akkor keresse meg, majd válassza ki az
+          intézményét, ezután kattintson a "TOVÁBB A KRÉTA OLDALÁRA" gombra
+          és ott be tud jelentkezni a KRÉTA programba.
+        </p>
+
+        <input
+          class="search-input"
+          id="school"
+          type="text"
+          autocomplete="off"
+          placeholder="Kezdje el begépelni az intézmény nevének valamely részletét..."
+          aria-label="Intézmény neve"
+        >
+        <div class="results" id="results" role="status"></div>
+
+        <div class="actions">
+          <button class="continue" id="continue" disabled>
+            TOVÁBB A KRÉTA OLDALÁRA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="https://intezmenykereso.e-kreta.hu/" target="_blank" rel="noopener noreferrer">
+        Adatkezelési tájékoztató
+      </a><br>
+      Verzió: 1.44.13 - (2026.11.20.)<br>
+      6d3da377bf6edcaf95affbc5b4dc3e9d506dfe82<br>
+      Támogatott böngészők:<br>
+      Google Chrome, Mozilla Firefox, Opera, Microsoft Edge
+    </footer>
+  </main>
+
+  <script>
+    const school = document.getElementById('school');
+    const results = document.getElementById('results');
+
+    school.addEventListener('input', () => {
+      if (school.value.trim().length >= 2) {
+        results.style.display = 'block';
+        results.textContent = 'Az intézmények kereséséhez adatkapcsolat szükséges.';
+      } else {
+        results.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
