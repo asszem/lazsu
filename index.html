@@ -517,9 +517,6 @@
               A megadott felhasználónév/jelszó párral nem található felhasználó
               a rendszerben.
             </p>
-            <p id="loginSuccess" class="text-center" role="status" hidden>
-              Sikeres bejelentkezés a bemutatóoldalon.
-            </p>
           </div>
         </div>
 
@@ -603,7 +600,6 @@
 
       const loginButton = document.getElementById("loginButton");
       const loginError = document.getElementById("loginError");
-      const loginSuccess = document.getElementById("loginSuccess");
       const demoUsername = document.getElementById("demoUsername");
       const demoPassword = document.getElementById("demoPassword");
 
@@ -747,7 +743,6 @@
         loginButton.disabled = false;
         loginButton.textContent = "BEJELENTKEZÉS";
         loginError.hidden = true;
-        loginSuccess.hidden = true;
       }
 
       loginButton.addEventListener("click", () => {
@@ -759,7 +754,6 @@
           username === "lazsu" && (password === "andrás" || password === "andras");
 
         loginError.hidden = true;
-        loginSuccess.hidden = true;
         loginButton.disabled = true;
 
         loginButton.replaceChildren();
@@ -771,10 +765,14 @@
         loginButton.append(spinner, "Bejelentkezés...");
 
         loginTimer = setTimeout(() => {
+          if (validCredentials) {
+            window.location.assign("./a/");
+            return;
+          }
+
           loginButton.disabled = false;
           loginButton.textContent = "BEJELENTKEZÉS";
-          loginError.hidden = validCredentials;
-          loginSuccess.hidden = !validCredentials;
+          loginError.hidden = false;
         }, 900);
       });
 

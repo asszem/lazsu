@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boldog karácsonyt!</title>
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        background-color: #f7f1e4;
+      }
+
+      .greeting {
+        width: min(100%, max(17rem, 75vh - 4.5rem));
+        width: min(100%, max(17rem, 75dvh - 4.5rem));
+        container-type: inline-size;
+      }
+
+      .illustration {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        background: url("../csokis.jpeg") center / contain no-repeat;
+      }
+
+      .radio-gift {
+        position: absolute;
+        right: 4%;
+        bottom: 5%;
+        display: grid;
+        justify-items: center;
+        width: 23%;
+        border-radius: 0.5rem;
+        filter: drop-shadow(0 2px 3px #50251a66)
+          drop-shadow(0 0 0.5rem #ffce63);
+        transition: transform 180ms ease, filter 180ms ease;
+      }
+
+      .radio-gift:hover,
+      .radio-gift:focus-visible {
+        transform: translateY(-4px) scale(1.08);
+        filter: drop-shadow(0 3px 4px #50251a88)
+          drop-shadow(0 0 0.8rem #ffb82e);
+      }
+
+      .radio-gift:focus-visible {
+        outline: 3px solid #245c75;
+        outline-offset: 3px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .radio-gift {
+          transition: none;
+        }
+
+        .radio-gift:hover,
+        .radio-gift:focus-visible {
+          transform: none;
+        }
+      }
+
+      .snowflake {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        aspect-ratio: 1;
+        background: #e3f7ff;
+        clip-path: polygon(
+          50% 0%, 58% 17%, 68% 10%, 71% 25%, 93% 25%, 84% 39%,
+          96% 50%, 84% 61%, 93% 75%, 71% 75%, 68% 90%, 58% 83%,
+          50% 100%, 42% 83%, 32% 90%, 29% 75%, 7% 75%, 16% 61%,
+          4% 50%, 16% 39%, 7% 25%, 29% 25%, 32% 10%, 42% 17%
+        );
+      }
+
+      .snowflake img {
+        width: 73%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: white;
+        object-fit: cover;
+      }
+
+      .gift-box {
+        position: relative;
+        width: 58%;
+        aspect-ratio: 2 / 1;
+        border-radius: 0 0 12% 12%;
+        background: linear-gradient(90deg, #a12024 40%, #f7c96b 40% 60%, #a12024 60%);
+        box-shadow: inset 0 0.35em #44151c77;
+      }
+
+      .gift-box::after {
+        position: absolute;
+        right: -40%;
+        bottom: 35%;
+        width: 65%;
+        height: 36%;
+        border-radius: 0.15rem;
+        background: linear-gradient(90deg, #c73a3d 40%, #f7c96b 40% 62%, #c73a3d 62%);
+        transform: rotate(38deg);
+        content: "";
+      }
+
+      .message {
+        margin: 0;
+        padding: 0.35em 0.5em 0.5em;
+        color: #a12024;
+        font: 600 clamp(0.875rem, 5.15cqw, 2rem) / 1.18 Arial, sans-serif;
+        text-align: center;
+      }
+
+      .radio-player {
+        box-sizing: border-box;
+        width: min(24rem, calc(100% - 2rem));
+        padding: 1rem;
+        border: 1px solid #bb8b51;
+        border-radius: 0.75rem;
+        background: #f7f1e4;
+        color: #752024;
+        font-family: Arial, sans-serif;
+      }
+
+      .radio-player::backdrop {
+        background: #2d2119a6;
+      }
+
+      .radio-player header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .radio-player h2 {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+
+      .radio-player button {
+        padding: 0.5rem;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .radio-player audio {
+        display: block;
+        width: 100%;
+        margin-bottom: 0.75rem;
+      }
+
+      .radio-player a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="greeting" aria-label="Boldog karácsonyt!">
+      <div class="illustration">
+        <a class="radio-gift" href="https://myonlineradio.hu/christmas-fm" aria-haspopup="dialog">
+          <span class="snowflake">
+            <img src="../christmas-fm.png" alt="Christmas FM – Karácsonyi rádió" />
+          </span>
+          <span class="gift-box" aria-hidden="true"></span>
+        </a>
+      </div>
+      <!-- Edit the greeting below. Use <br /> where you want a line break. -->
+      <p class="message">
+        Örömmel, zenével és szeretettel<br />
+        teli ünnepeket kívánok!
+      </p>
+    </main>
+    <dialog class="radio-player" aria-labelledby="radio-title">
+      <header>
+        <h2 id="radio-title">Christmas FM</h2>
+        <form method="dialog">
+          <button type="submit" autofocus>Bezárás</button>
+        </form>
+      </header>
+      <audio controls preload="none" src="https://stream1.christmasfm.hu/live.mp3"
+        aria-label="Christmas FM élő adás"></audio>
+      <a href="https://myonlineradio.hu/christmas-fm">Megnyitás a MyOnlineRadio oldalán</a>
+    </dialog>
+    <script>
+      const radioGift = document.querySelector(".radio-gift");
+      const radioPlayer = document.querySelector(".radio-player");
+      const radioAudio = radioPlayer.querySelector("audio");
+
+      radioGift.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        radioPlayer.showModal();
+      });
+
+      radioPlayer.addEventListener("close", () => radioAudio.pause());
+    </script>
+  </body>
+</html>
