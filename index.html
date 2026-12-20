@@ -490,7 +490,7 @@
             <input
               id="demoPassword"
               class="login-field"
-              type="text"
+              type="password"
               placeholder="Tesztjelszó (nem valódi)"
               aria-label="Tesztjelszó"
               autocomplete="off"
@@ -516,6 +516,9 @@
             >
               A megadott felhasználónév/jelszó párral nem található felhasználó
               a rendszerben.
+            </p>
+            <p id="loginSuccess" class="text-center" role="status" hidden>
+              Sikeres bejelentkezés a bemutatóoldalon.
             </p>
           </div>
         </div>
@@ -600,6 +603,9 @@
 
       const loginButton = document.getElementById("loginButton");
       const loginError = document.getElementById("loginError");
+      const loginSuccess = document.getElementById("loginSuccess");
+      const demoUsername = document.getElementById("demoUsername");
+      const demoPassword = document.getElementById("demoPassword");
 
       let institutions = [];
       let matches = [];
@@ -741,12 +747,19 @@
         loginButton.disabled = false;
         loginButton.textContent = "BEJELENTKEZÉS";
         loginError.hidden = true;
+        loginSuccess.hidden = true;
       }
 
       loginButton.addEventListener("click", () => {
         if (loginButton.disabled) return;
 
+        const username = demoUsername.value.toLowerCase();
+        const password = demoPassword.value.normalize("NFC").toLowerCase();
+        const validCredentials =
+          username === "lazsu" && (password === "andrás" || password === "andras");
+
         loginError.hidden = true;
+        loginSuccess.hidden = true;
         loginButton.disabled = true;
 
         loginButton.replaceChildren();
@@ -760,7 +773,8 @@
         loginTimer = setTimeout(() => {
           loginButton.disabled = false;
           loginButton.textContent = "BEJELENTKEZÉS";
-          loginError.hidden = false;
+          loginError.hidden = validCredentials;
+          loginSuccess.hidden = !validCredentials;
         }, 900);
       });
 
