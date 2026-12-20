@@ -38,6 +38,10 @@
         overflow: hidden;
       }
 
+      .mobile-snow {
+        display: none;
+      }
+
       .window-snow::before,
       .window-snow::after {
         position: absolute;
@@ -102,6 +106,36 @@
         .greeting {
           width: min(calc(100% - 1.5rem), 32rem);
           margin-inline: auto;
+        }
+      }
+
+      @media (max-width: 767px) and (orientation: portrait) {
+        body {
+          box-sizing: border-box;
+          padding: 57vw 0 1rem;
+        }
+
+        .lodge {
+          position: fixed;
+          aspect-ratio: auto;
+          background: radial-gradient(ellipse at 18% 44%, #a34a20, #472517 70%);
+        }
+
+        .lodge-scene {
+          top: 0;
+          left: 0;
+          transform: none;
+        }
+
+        .mobile-snow {
+          display: block;
+          inset: 56vw 0 0;
+          opacity: 0.6;
+        }
+
+        .greeting {
+          width: 84%;
+          margin-block-start: 0;
         }
       }
 
@@ -248,6 +282,7 @@
       <div class="lodge-scene">
         <div class="window-snow"></div>
       </div>
+      <div class="window-snow mobile-snow"></div>
     </div>
     <main class="greeting" aria-label="Boldog karácsonyt!">
       <div class="illustration">
