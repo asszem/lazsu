@@ -81,8 +81,8 @@
 
       .greeting {
         position: relative;
-        width: min(100%, max(17rem, 75vh - 4.5rem));
-        width: min(100%, max(17rem, 75dvh - 4.5rem));
+        width: min(100%, max(11rem, 75vh - clamp(7rem, 17vh, 9.5rem)));
+        width: min(100%, max(11rem, 75dvh - clamp(7rem, 17dvh, 9.5rem)));
         container-type: inline-size;
         margin-block: 0.75rem;
         background: #f7f1e4;
@@ -97,6 +97,7 @@
         .lodge {
           position: relative;
           aspect-ratio: 3 / 2;
+          max-height: 32dvh;
         }
 
         .lodge-scene {
@@ -104,7 +105,7 @@
         }
 
         .greeting {
-          width: min(calc(100% - 1.5rem), 32rem);
+          width: min(calc(100% - 1.5rem), 32rem, max(12rem, 51dvh - 5.25rem));
           margin-inline: auto;
         }
       }
@@ -112,12 +113,13 @@
       @media (max-width: 767px) and (orientation: portrait) {
         body {
           box-sizing: border-box;
-          padding: 57vw 0 1rem;
+          padding: min(57vw, 24dvh) 0 0.375rem;
         }
 
         .lodge {
           position: fixed;
           aspect-ratio: auto;
+          max-height: none;
           background: radial-gradient(ellipse at 18% 44%, #a34a20, #472517 70%);
         }
 
@@ -129,13 +131,13 @@
 
         .mobile-snow {
           display: block;
-          inset: 56vw 0 0;
+          inset: min(56vw, 26dvh) 0 0;
           opacity: 0.6;
         }
 
         .greeting {
-          width: 84%;
-          margin-block-start: 0;
+          width: min(84%, max(10rem, 75dvh - min(42.75vw, 18dvh) - 7.5rem));
+          margin-block: 0;
         }
       }
 
@@ -147,22 +149,77 @@
 
       .radio-gift {
         position: absolute;
-        right: 4%;
+        left: 50%;
         bottom: 5%;
         display: grid;
         justify-items: center;
-        width: 23%;
+        width: 20%;
+        min-width: 44px;
+        translate: -50% 0;
         border-radius: 0.5rem;
-        filter: drop-shadow(0 2px 3px #50251a66)
-          drop-shadow(0 0 0.5rem #ffce63);
+        filter: drop-shadow(0 2px 3px #50251a99)
+          drop-shadow(0 0 0.4rem #ffb34699);
         transition: transform 180ms ease, filter 180ms ease;
+      }
+
+      .radio-gift::before {
+        position: absolute;
+        z-index: -1;
+        inset: -18% -22% -8%;
+        border-radius: 50%;
+        background: radial-gradient(ellipse, #fff5b8b3 0%, #ffc14c66 42%, transparent 72%);
+        pointer-events: none;
+        content: "";
+      }
+
+      .gift-notes {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .gift-note {
+        --note-index: 0;
+        position: absolute;
+        inset: 0 auto auto 0;
+        offset-path: circle(63% at 50% 42%);
+        offset-rotate: 0deg;
+        offset-distance: calc(var(--note-index) * 25%);
+        color: #ffe599;
+        font: 700 clamp(1rem, 5cqw, 1.75rem) / 1 system-ui, sans-serif;
+        text-shadow: 0 1px 3px #50251a;
+        animation: orbit-note 8s linear infinite;
+        animation-delay: calc(var(--note-index) * -2s);
+      }
+
+      .gift-note:nth-child(2) {
+        --note-index: 1;
+        color: #ffc0ce;
+        font-size: 0.875rem;
+      }
+
+      .gift-note:nth-child(3) {
+        --note-index: 2;
+        color: #b6e9ff;
+        font-size: clamp(1.25rem, 6cqw, 2rem);
+      }
+
+      .gift-note:nth-child(4) {
+        --note-index: 3;
+        color: #baf5ca;
+        font-size: 0.75rem;
+      }
+
+      @keyframes orbit-note {
+        from { offset-distance: 0%; }
+        to { offset-distance: 100%; }
       }
 
       .radio-gift:hover,
       .radio-gift:focus-visible {
-        transform: translateY(-4px) scale(1.08);
+        transform: translateY(-4px) scale(1.12);
         filter: drop-shadow(0 3px 4px #50251a88)
-          drop-shadow(0 0 0.8rem #ffb82e);
+          drop-shadow(0 0 0.65rem #ffb346cc);
       }
 
       .radio-gift:focus-visible {
@@ -173,6 +230,10 @@
       @media (prefers-reduced-motion: reduce) {
         .radio-gift {
           transition: none;
+        }
+
+        .gift-note {
+          animation: none;
         }
 
         .radio-gift:hover,
@@ -226,10 +287,18 @@
 
       .message {
         margin: 0;
-        padding: 0.35em 0.5em 0.5em;
-        color: #a12024;
-        font: 600 clamp(0.875rem, 5.15cqw, 2rem) / 1.18 Arial, sans-serif;
+        padding: 0.55em 0.65em 0.65em;
+        border-top: 1px solid #d5a155;
+        background: radial-gradient(ellipse at 50% 12%, #fff8df 10%, #f5dfb9 76%, #edcfa2);
+        box-shadow: inset 0 0 1.25rem #b8672d33;
+        color: #752024;
+        font: italic 700 clamp(0.75rem, 4.2cqw, 1.625rem) / 1.35 Georgia, "Times New Roman", serif;
         text-align: center;
+        text-shadow: 0 1px 0 #fff8e4, 0 0 0.55em #eeba65;
+      }
+
+      .message strong {
+        color: #9c262b;
       }
 
       .radio-player {
@@ -291,12 +360,19 @@
             <img src="../christmas-fm.png" alt="Christmas FM – Karácsonyi rádió" />
           </span>
           <span class="gift-box" aria-hidden="true"></span>
+          <span class="gift-notes" aria-hidden="true">
+            <span class="gift-note">♪</span>
+            <span class="gift-note">♫</span>
+            <span class="gift-note">♬</span>
+            <span class="gift-note">♪</span>
+          </span>
         </a>
       </div>
       <!-- Edit the greeting below. Use <br /> where you want a line break. -->
       <p class="message">
-        Örömmel, zenével, szívekkel és jóbarátokkal, szeretettel és csokival <br />
-        teli ünnepeket kívánok!
+        Drága <strong>Zsuzsi❤️️❤️️️❤️️</strong><br/>
+        Sok örömmel, zenével, Szívekkel és Jóbarátokkal, csokival és sütivel <br />
+        teli ünnepeket kívánok!<br />Sok-sok szeretettel: <strong>András</strong>
       </p>
     </main>
     <dialog class="radio-player" aria-labelledby="radio-title">
